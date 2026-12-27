@@ -8,18 +8,18 @@ Snapshot edition: **Dec. 27, 2026**. This is a dated publication, not a live fee
 
 ## Open it
 
-Everything needed to run the site is in this folder. No build tools, CDNs, trackers or third-party scripts are required to view the finished site.
+Everything needed to run the site is in this one flat folder — there are no subdirectories. No build tools, CDNs, trackers or third-party scripts are required to view the finished site.
 
 - **Quick look:** open `index.html` in a browser.
 - **Recommended local preview** (so every asset, including the SVG map, behaves as it would on a server):
 
   ```powershell
-  python tools/serve_site.py
+  python serve_site.py
   ```
 
-  Then open <http://127.0.0.1:8000/>. Use a different port with `python tools/serve_site.py 8080`.
+  Then open <http://127.0.0.1:8000/>. Use a different port with `python serve_site.py 8080`.
 
-- **Publish:** upload the root HTML files and the `assets/` folder to any static host (GitHub Pages, Netlify, Cloudflare Pages, S3, etc.). The generated pages are already in the root. `src/` and `tools/` are the editable source; they are not needed at runtime.
+- **Publish:** upload the files in this folder to any static host (GitHub Pages, Netlify, Cloudflare Pages, S3, etc.). The six generated pages, CSS, JS, fonts, images, map, favicon and model file are all here. The `page-*.src.html` files, `_layout.html` and `.py` files are editable source/tooling; they are not needed at runtime, but they stay in the same folder.
 
 ---
 
@@ -51,37 +51,46 @@ The Front Page is the recommended entry point. Every page is responsive; the six
 ## Folder map
 
 ```text
-.
+G:\My Drive\Sandbox\Cuba\          ← one flat folder; no subdirectories
 ├── index.html                  generated Front Page
 ├── latest.html                 generated The Latest
 ├── ledger.html                 generated The Cost Ledger
 ├── evidence.html               generated Claims vs. Evidence
 ├── buildup.html                generated The Buildup
 ├── sources.html                generated Sources & Methods
+├── page-index.src.html         editable body source for index.html
+├── page-latest.src.html        editable body source for latest.html
+├── page-ledger.src.html        editable body source for ledger.html
+├── page-evidence.src.html      editable body source for evidence.html
+├── page-buildup.src.html       editable body source for buildup.html
+├── page-sources.src.html       editable body source for sources.html
+├── _layout.html                shared header, masthead, nav, ticker, footer
 ├── site.json                   site metadata, titles, snapshot dates
-├── src/
-│   ├── _layout.html            shared header, masthead, nav, ticker, footer
-│   ├── index.html              page body source
-│   ├── latest.html
-│   ├── ledger.html
-│   ├── evidence.html
-│   ├── buildup.html
-│   └── sources.html
-├── assets/
-│   ├── css/styles.css          design tokens, type, layout, home-page system
-│   ├── css/pages.css           inner pages, calculator styling, responsive rules
-│   ├── js/site.js              small enhancements (active nav centering, source links)
-│   ├── js/ledger.js            interactive cost calculator
-│   ├── data/cost-model.json    the single source of truth for the calculator
-│   ├── data/cost-model.js      generated browser copy of the model
-│   ├── fonts/                  self-hosted WOFF2 fonts
-│   ├── img/                    optimized WebP photos + custom SVG pressure map
-│   └── favicon.svg
-├── tools/
-│   ├── build_site.py           assembles src pages + layout → root HTML
-│   ├── validate_site.py        stdlib-only link, citation and model checks
-│   ├── serve_site.py           local preview server
-│   └── generate_map.py         regenerates the schematic SVG from Natural Earth data
+├── styles.css                  design tokens, type, layout, home-page system
+├── pages.css                   inner pages, calculator styling, responsive rules
+├── site.js                     small enhancements (active nav centering, sources)
+├── ledger.js                   interactive cost calculator
+├── cost-model.json             single source of truth for the calculator
+├── cost-model.js               generated browser copy of the model
+├── favicon.svg
+├── anton-400-normal.woff2       self-hosted fonts (9 WOFF2 files, all at root)
+├── barlow-condensed-500-normal.woff2
+├── barlow-condensed-600-normal.woff2
+├── barlow-condensed-800-normal.woff2
+├── ibm-plex-mono-400-normal.woff2
+├── ibm-plex-mono-500-normal.woff2
+├── ibm-plex-mono-600-normal.woff2
+├── newsreader-400-italic.woff2
+├── newsreader-400-normal.woff2
+├── havana.webp / havana-960.webp
+├── tanker.webp / tanker-960.webp
+├── ship.webp / ship-960.webp
+├── guantanamo.webp / guantanamo-960.webp
+├── cuba-pressure-map.svg       custom schematic pressure map
+├── build_site.py               assembles page sources + layout → root HTML
+├── validate_site.py            stdlib-only link, citation and model checks
+├── serve_site.py               local preview server
+├── generate_map.py             rebuilds the SVG map from Natural Earth data
 ├── preview-desktop.png         first-edition desktop screenshot
 ├── preview-mobile.png          first-edition mobile screenshot
 ├── research-notes-2026-12-27.md   raw starting notes (not part of the live site)
@@ -90,7 +99,7 @@ The Front Page is the recommended entry point. Every page is responsive; the six
 └── README.md
 ```
 
-**Do not edit the generated HTML in the root directly.** The next build overwrites it. Edit `src/*.html`, `site.json`, the CSS/JS or the cost model, then rebuild.
+**Do not edit the generated HTML in the root directly.** The next build overwrites it. Edit `page-*.src.html`, `_layout.html`, `site.json`, the CSS/JS or `cost-model.json`, then rebuild.
 
 ---
 
@@ -103,24 +112,24 @@ This was designed so a new day is an edit, not a redesign.
    - `snapshot_long` → e.g. `December 28, 2026`
    - `snapshot_iso` → e.g. `2026-12-28`
    - bump `edition` if you like (`VOL. 01 / NO. 02`).
-2. **Update the Front Page** in `src/index.html`:
+2. **Update the Front Page** in `page-index.src.html`:
    - lead headline/dek/status if the top line changes;
    - the 60-second brief — **What changed / What it means / What we don’t know**;
    - the four numbers strip if a number moves;
    - the lead Recent News card and the three brief cards (the `.news-receipt` strip belongs to the diesel seizure lead and should be swapped out if that story stops being the lead);
    - the cost promotional rows and evidence quotes only if they change.
-3. **Prepend to the timeline** in `src/latest.html`. Use the newest item first; date it; add a status; use the right class on the `<li>`: `timeline__item--confirmed`, `--reported` or `--undecided`. Add the new date to the “last N days” heading.
+3. **Prepend to the timeline** in `page-latest.src.html`. Use the newest item first; date it; add a status; use the right class on the `<li>`: `timeline__item--confirmed`, `--reported` or `--undecided`. Add the new date to the “last N days” heading.
 4. **Update the watchlist** only when a signal actually changes.
-5. **If costs change**, edit `assets/data/cost-model.json` (the numbers the calculator uses) **and** the matching static text in `src/ledger.html` and `src/sources.html`, plus the version number. Rebuild and run the calculator checks again.
-6. **Add any new source record** at the end of the list in `src/sources.html` using the next number (`s30`, `s31`, …). **Never renumber old sources**: citations across the site point at those IDs. Add the date, publisher, used-for note, and link.
-7. **Log a correction or update.** Add a dated line under “Corrections &amp; editions” in `src/sources.html#errors`. If a report changes the picture, add a new dated item to the timeline rather than quietly rewriting yesterday.
-8. **Update the ticker** in `src/_layout.html` (two copies of the items exist; change both).
+5. **If costs change**, edit `cost-model.json` (the numbers the calculator uses) **and** the matching static text in `page-ledger.src.html` and `page-sources.src.html`, plus the version number. Rebuild and run the calculator checks again.
+6. **Add any new source record** at the end of the list in `page-sources.src.html` using the next number (`s30`, `s31`, …). **Never renumber old sources**: citations across the site point at those IDs. Add the date, publisher, used-for note, and link.
+7. **Log a correction or update.** Add a dated line under “Corrections &amp; editions” in `page-sources.src.html#errors`. If a report changes the picture, add a new dated item to the timeline rather than quietly rewriting yesterday.
+8. **Update the ticker** in `_layout.html` (two copies of the items exist; change both).
 9. **Rebuild and validate:**
 
    ```powershell
-   python tools/build_site.py
-   python tools/validate_site.py
-   python tools/serve_site.py
+   python build_site.py
+   python validate_site.py
+   python serve_site.py
    ```
 
    Then open the site, click the four calculator tabs and the rebuilding checkbox, and check one narrow width.
@@ -152,7 +161,7 @@ The validator fails if a citation points to a missing record, if a source record
 
 ## The Cost Ledger model
 
-The live calculator reads `window.COST_MODEL`, generated from `assets/data/cost-model.json`. The JSON is also linked on the site for download. Version **1.0**, updated **Dec. 27, 2026**.
+The live calculator reads `window.COST_MODEL`, generated from `cost-model.json`. The JSON is also linked on the site for download. Version **1.0**, updated **Dec. 27, 2026**.
 
 **Four scenarios:**
 
@@ -167,19 +176,19 @@ The live calculator reads `window.COST_MODEL`, generated from `assets/data/cost-
 
 **Important labels:** weapon mix, target counts, durations, occupation troop levels, loss allowances and the inflation factor are **editorial assumptions**, not a government plan. The model is rounded, undiscounted and not a forecast. Human toll, most long-term veterans’ care, borrowing interest, oil-price shocks, trade disruption and opportunity costs are explicitly outside the scenario totals. Full formulas and caveats: `sources.html#cost-method`.
 
-If you change a scenario, keep these in sync: `cost-model.json` → run build (regenerates `cost-model.js`) → static scenario cards and receipts in `src/ledger.html` → method text and table in `src/sources.html` → Front Page scorecard preview (`src/index.html`). Bump the version in the ledger kickers and model.
+If you change a scenario, keep these in sync: `cost-model.json` → run build (regenerates `cost-model.js`) → static scenario cards and receipts in `page-ledger.src.html` → method text and table in `page-sources.src.html` → Front Page scorecard preview (`page-index.src.html`). Bump the version in the ledger kickers and model.
 
 ---
 
 ## Build and check
 
 ```powershell
-python tools/build_site.py      # src/*.html + _layout.html + site.json + model → root HTML + model JS
-python tools/validate_site.py   # links, fragments, unique IDs, ARIA refs, alt text, citations, model shape
-python tools/serve_site.py      # optional local preview at 127.0.0.1:8000
+python build_site.py      # page-*.src.html + _layout.html + site.json + model → root HTML + model JS
+python validate_site.py   # links, fragments, unique IDs, ARIA refs, alt text, citations, model shape
+python serve_site.py      # optional local preview at 127.0.0.1:8000
 ```
 
-`build_site.py` replaces these tokens in `src/_layout.html`: `{{title}}`, `{{description}}`, `{{page}}`, `{{nav}}`, `{{content}}`, `{{scripts}}`, `{{edition}}`, `{{snapshot_human}}`, `{{snapshot_long}}`, `{{tagline}}`. Content is inserted last, so literal braces in copy do not interfere.
+`build_site.py` replaces these tokens in `_layout.html`: `{{title}}`, `{{description}}`, `{{page}}`, `{{nav}}`, `{{content}}`, `{{scripts}}`, `{{edition}}`, `{{snapshot_human}}`, `{{snapshot_long}}`, `{{tagline}}`. Content is inserted last, so literal braces in copy do not interfere.
 
 `generate_map.py` needs the Natural Earth 50m GeoJSON in the system temp folder (`ne_50m_admin_0_countries.geojson`); it was used once to generate the self-contained SVG. You do not need to rerun it for ordinary updates.
 

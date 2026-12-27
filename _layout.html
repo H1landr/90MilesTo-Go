@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#111211">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-{{page}}">
+  <a class="skip-link" href="#main">Skip to the story</a>
+
+  <div class="topline">
+    <div class="container topline__inner">
+      <span>{{edition}}</span>
+      <span class="topline__mid">INDEPENDENT · MILLENNIAL-LEFT · REPORTED, NOT PREDICTED</span>
+      <span>AS OF {{snapshot_human}}</span>
+    </div>
+  </div>
+
+  <header class="masthead container">
+    <a class="brand" href="index.html" aria-label="The 90-Mile Ledger — front page">
+      <span class="brand__title">The <span class="brand__90">90</span>-Mile Ledger</span>
+    </a>
+    <div class="brand__aside">
+      <p class="brand__tag">News for the generation<br>that gets the bill.</p>
+      <span class="brand__stamp">SNAPSHOT<br><strong>{{snapshot_human}}</strong><br>NOT A LIVE FEED</span>
+    </div>
+  </header>
+
+  {{nav}}
+
+  <div class="wire" aria-label="Key facts in this snapshot">
+    <span class="wire__flag">THE WIRE</span>
+    <div class="wire__viewport">
+      <div class="wire__track">
+        <div class="wire__group">
+          <span>TRUMP SAYS HE’LL DECIDE IN “THE NEXT COUPLE OF WEEKS”</span><span class="wire__star" aria-hidden="true">✦</span>
+          <span>DOMINICAN REPUBLIC SEIZES ~70,200 GAL OF CUBA-BOUND DIESEL</span><span class="wire__star" aria-hidden="true">✦</span>
+          <span>NO PUBLIC CASE FOR AN IMMINENT THREAT — YET</span><span class="wire__star" aria-hidden="true">✦</span>
+          <span>AT LEAST $4.7B ALREADY SPENT ON REGIONAL OPERATIONS</span><span class="wire__star" aria-hidden="true">✦</span>
+          <span>THE SENATE BLOCKED A CUBA WAR-POWERS BID, 51–47, IN APRIL</span><span class="wire__star" aria-hidden="true">✦</span>
+          <span>THIS IS A DATED SNAPSHOT. NOT A LIVE FEED.</span><span class="wire__star" aria-hidden="true">✦</span>
+        </div>
+        <div class="wire__group" aria-hidden="true">
+          <span>TRUMP SAYS HE’LL DECIDE IN “THE NEXT COUPLE OF WEEKS”</span><span class="wire__star">✦</span>
+          <span>DOMINICAN REPUBLIC SEIZES ~70,200 GAL OF CUBA-BOUND DIESEL</span><span class="wire__star">✦</span>
+          <span>NO PUBLIC CASE FOR AN IMMINENT THREAT — YET</span><span class="wire__star">✦</span>
+          <span>AT LEAST $4.7B ALREADY SPENT ON REGIONAL OPERATIONS</span><span class="wire__star">✦</span>
+          <span>THE SENATE BLOCKED A CUBA WAR-POWERS BID, 51–47, IN APRIL</span><span class="wire__star">✦</span>
+          <span>THIS IS A DATED SNAPSHOT. NOT A LIVE FEED.</span><span class="wire__star">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+{{content}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-slogan" aria-hidden="true">
+      <div class="footer-slogan__track">
+        <span>ANTI-WAR IS NOT PRO-AUTHORITARIAN <i>✦</i> SHOW THE EVIDENCE <i>✦</i> KEEP THE RECEIPTS <i>✦</i> NO BLANK CHECKS <i>✦</i></span>
+        <span>ANTI-WAR IS NOT PRO-AUTHORITARIAN <i>✦</i> SHOW THE EVIDENCE <i>✦</i> KEEP THE RECEIPTS <i>✦</i> NO BLANK CHECKS <i>✦</i></span>
+      </div>
+    </div>
+    <div class="container footer-main">
+      <div class="footer-about">
+        <a class="footer-brand" href="index.html">THE <span>90</span>-MILE LEDGER</a>
+        <p>{{tagline}}</p>
+        <p class="footer-small">Independent editorial project. Not affiliated with any government, party, campaign or news organization.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-head">Read</h2>
+        <ul>
+          <li><a href="index.html">Front Page</a></li>
+          <li><a href="latest.html">The Latest</a></li>
+          <li><a href="ledger.html">The Cost Ledger</a></li>
+          <li><a href="evidence.html">Claims vs. Evidence</a></li>
+          <li><a href="buildup.html">The Buildup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-head">Check our work</h2>
+        <ul>
+          <li><a href="sources.html">Sources &amp; Methods</a></li>
+          <li><a href="sources.html#labels">What our labels mean</a></li>
+          <li><a href="sources.html#cost-method">How the cost model works</a></li>
+          <li><a href="cost-model.json">Download the model (.json)</a></li>
+          <li><a href="sources.html#errors">Corrections &amp; errors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--note">
+        <h2 class="footer-head">A snapshot, not a feed</h2>
+        <p>This edition closes <strong>{{snapshot_long}}</strong>. Trump says a decision is weeks away. Facts will change. When they do, update the date and show the receipts.</p>
+        <p class="footer-stamp">NO WIRE COPY · EVERY CLAIM LINKED · FILE PHOTOS LABELED</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 The 90-Mile Ledger</span>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+{{scripts}}
+</body>
+</html>
