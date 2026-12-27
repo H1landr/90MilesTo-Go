@@ -35,6 +35,7 @@ REQUIRED_ASSETS = [
     "guantanamo.webp",
     "guantanamo-960.webp",
     "cuba-pressure-map.svg",
+    "cuba-pressure-map.png",
     "favicon.svg",
 ]
 

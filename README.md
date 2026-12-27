@@ -86,7 +86,8 @@ G:\My Drive\Sandbox\Cuba\          ← one flat folder; no subdirectories
 ├── tanker.webp / tanker-960.webp
 ├── ship.webp / ship-960.webp
 ├── guantanamo.webp / guantanamo-960.webp
-├── cuba-pressure-map.svg       custom schematic pressure map
+├── cuba-pressure-map.svg       custom vector schematic pressure map
+├── cuba-pressure-map.png       2× raster of the map, embedded in buildup.html
 ├── build_site.py               assembles page sources + layout → root HTML
 ├── validate_site.py            stdlib-only link, citation and model checks
 ├── serve_site.py               local preview server
@@ -190,12 +191,12 @@ python serve_site.py      # optional local preview at 127.0.0.1:8000
 
 `build_site.py` replaces these tokens in `_layout.html`: `{{title}}`, `{{description}}`, `{{page}}`, `{{nav}}`, `{{content}}`, `{{scripts}}`, `{{edition}}`, `{{snapshot_human}}`, `{{snapshot_long}}`, `{{tagline}}`. Content is inserted last, so literal braces in copy do not interfere.
 
-`generate_map.py` needs the Natural Earth 50m GeoJSON in the system temp folder (`ne_50m_admin_0_countries.geojson`); it was used once to generate the self-contained SVG. You do not need to rerun it for ordinary updates.
+`generate_map.py` needs the Natural Earth 50m GeoJSON in the system temp folder (`ne_50m_admin_0_countries.geojson`); it generates `cuba-pressure-map.svg`. The page itself uses an embedded 2× PNG raster (`cuba-pressure-map.png`), so after changing the map you must re-render that PNG and update the embedded data URI in `page-buildup.src.html`. You do not need to rerun it for ordinary updates.
 
 ### QA already performed on this first edition
 
 - Six pages checked over local HTTP at 1440, 1024, 768 and 390 px: no horizontal overflow, all images loaded, all fonts loaded at used weights.
-- Landing-page photos are embedded as base64 JPEG in `index.html`; verified that both render over HTTP and in a standalone copy containing only `index.html`.
+- Landing-page photos and all three Buildup photos are embedded as base64 JPEG; the Buildup map is an embedded 2× PNG. Verified every image renders over HTTP and in standalone copies containing only `index.html` or only `buildup.html`.
 - Link/citation validator: **PASS** — 6 pages, 29 source records, 125 citation links, 4 model scenarios, 8 receipt entries.
 - axe-core 4.10.3, WCAG 2.0/2.1/2.2 A+AA tags: **0 violations** on all six pages at 1440 px and 390 px (automated scan, not a guarantee).
 - Interactive ledger: tested all four tabs, keyboard arrow navigation, slider changes, rebuilding checkbox and defaults. E.g. pressure 365 days = $11.3B; limited 10 days = $0.4B–$0.8B; air war 1 month = $3B–$14B; invasion year one + rebuilding = $300B–$525B.
@@ -213,6 +214,7 @@ These checks will need to be rerun after edits. Browser-based checks used a loca
 - **KC-46A/E-7A photograph:** Richard Gonzales, U.S. Air Force, public domain, via Wikimedia Commons. 2025 file photo. The landing-page inset is also embedded as a JPEG data URI; `tanker-960.webp` remains the master image.
 - **USNS Hershel “Woody” Williams photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2019 file photo.
 - **Guantánamo photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2010 file photo.
+- **Buildup page copies:** all three force-card photos are embedded as JPEG data URIs in `page-buildup.src.html` → `buildup.html`. The map is embedded as a 2× PNG rendered from `cuba-pressure-map.svg`; the SVG, PNG and original WebP masters all remain in the folder for reuse.
 - **Map:** original schematic generated from Natural Earth 1:50m country boundaries (public domain). Not to scale, not for navigation.
 - **Editorial content:** © 2026 The 90-Mile Ledger. It is an independent editorial project, not affiliated with any government, party, campaign or news organization.
 

@@ -3771,3 +3771,17 @@
   letter-spacing: 0;
   text-transform: uppercase;
 }
+
+/* Embedded Buildup visuals */
+.map-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 720px) {
+  .map-frame img {
+    height: auto;
+    aspect-ratio: 1100 / 920;
+  }
+}
