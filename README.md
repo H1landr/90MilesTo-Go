@@ -195,6 +195,7 @@ python serve_site.py      # optional local preview at 127.0.0.1:8000
 ### QA already performed on this first edition
 
 - Six pages checked over local HTTP at 1440, 1024, 768 and 390 px: no horizontal overflow, all images loaded, all fonts loaded at used weights.
+- Landing-page photos are embedded as base64 JPEG in `index.html`; verified that both render over HTTP and in a standalone copy containing only `index.html`.
 - Link/citation validator: **PASS** — 6 pages, 29 source records, 125 citation links, 4 model scenarios, 8 receipt entries.
 - axe-core 4.10.3, WCAG 2.0/2.1/2.2 A+AA tags: **0 violations** on all six pages at 1440 px and 390 px (automated scan, not a guarantee).
 - Interactive ledger: tested all four tabs, keyboard arrow navigation, slider changes, rebuilding checkbox and defaults. E.g. pressure 365 days = $11.3B; limited 10 days = $0.4B–$0.8B; air war 1 month = $3B–$14B; invasion year one + rebuilding = $300B–$525B.
@@ -208,8 +209,8 @@ These checks will need to be rerun after edits. Browser-based checks used a loca
 ## Credits and reuse
 
 - **Typography:** Anton, Barlow Condensed, Newsreader and IBM Plex Mono are self-hosted WOFF2 files under the SIL Open Font License 1.1.
-- **Havana photograph:** RenaatPeeters, “DJI 0197 crp wiki,” CC BY-SA 4.0, Wikimedia Commons. Resized/compressed; page CSS crops/filters it. Attribution is printed on the photo and at `sources.html#images`.
-- **KC-46A/E-7A photograph:** Richard Gonzales, U.S. Air Force, public domain, via Wikimedia Commons. 2025 file photo.
+- **Havana photograph:** RenaatPeeters, “DJI 0197 crp wiki,” CC BY-SA 4.0, Wikimedia Commons. Resized/compressed; page CSS crops/filters it. Attribution is printed on the photo and at `sources.html#images`. The landing-page copy is embedded as a JPEG data URI in `page-index.src.html` → `index.html`, so the hero photo still renders if the page is opened alone; `havana.webp` remains the master image.
+- **KC-46A/E-7A photograph:** Richard Gonzales, U.S. Air Force, public domain, via Wikimedia Commons. 2025 file photo. The landing-page inset is also embedded as a JPEG data URI; `tanker-960.webp` remains the master image.
 - **USNS Hershel “Woody” Williams photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2019 file photo.
 - **Guantánamo photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2010 file photo.
 - **Map:** original schematic generated from Natural Earth 1:50m country boundaries (public domain). Not to scale, not for navigation.

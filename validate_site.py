@@ -143,7 +143,7 @@ def main() -> int:
             if not img.get("alt"):
                 problems.append(f"{name}: image missing alt text: {img.get('src')}")
             src = img.get("src", "")
-            if src and not (ROOT / unquote(urlsplit(src).path)).is_file():
+            if src and not src.startswith("data:image/") and not (ROOT / unquote(urlsplit(src).path)).is_file():
                 problems.append(f"{name}: missing image {src}")
         for src in page.scripts + page.styles:
             if not (ROOT / unquote(urlsplit(src).path)).is_file():
