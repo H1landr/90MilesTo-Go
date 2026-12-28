@@ -1890,3 +1890,58 @@ i {
   text-transform: uppercase;
   color: rgba(242, 236, 223, 0.58);
 }
+/* ==========================================================================
+   EDITION ARCHIVE
+   ========================================================================== */
+.archive-strip {
+  border-block: 2px solid var(--ink);
+  background: var(--yellow);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.archive-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding-block: 10px;
+}
+.archive-strip strong {
+  font-weight: 600;
+}
+.archive-strip span {
+  flex: 1 1 260px;
+}
+.archive-strip a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.archive-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 30px;
+  padding: 22px 26px;
+  border: 2px solid var(--ink);
+  background: var(--paper-bright);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.archive-callout h2 {
+  margin: 4px 0 6px;
+  font-family: var(--cond);
+  font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.archive-callout p {
+  max-width: 56ch;
+  margin: 0;
+}
+.archive-callout .btn {
+  flex: 0 0 auto;
+}

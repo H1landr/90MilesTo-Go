@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 REQUIRED_PAGES = ["index.html", "latest.html", "ledger.html", "evidence.html", "buildup.html", "sources.html"]
+ARCHIVE_PAGE = "dec-27-edition.html"
 REQUIRED_ASSETS = [
     "styles.css",
     "pages.css",
@@ -106,7 +107,7 @@ def main() -> int:
     problems: list[str] = []
     parsed: dict[str, Page] = {}
 
-    for rel in REQUIRED_PAGES + REQUIRED_ASSETS:
+    for rel in REQUIRED_PAGES + [ARCHIVE_PAGE] + REQUIRED_ASSETS:
         if not (ROOT / rel).is_file():
             problems.append(f"missing required file: {rel}")
 
@@ -191,6 +192,17 @@ def main() -> int:
     if unused_sources:
         problems.append(f"source records never cited from an article: {unused_sources}")
 
+    # The first-edition front page is a frozen archive: it must exist, carry the
+    # banner, and be linked from the current front page. It is deliberately not
+    # built from site.json, so it is not one of REQUIRED_PAGES for rendering.
+    archive_text = (ROOT / ARCHIVE_PAGE).read_text(encoding="utf-8")
+    if 'class="archive-strip"' not in archive_text:
+        problems.append("archive page lacks the archive banner")
+    if 'href="index.html"' not in archive_text:
+        problems.append("archive page does not link back to the current front page")
+    if 'href="dec-27-edition.html"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        problems.append("current front page does not link to the Dec. 27 archive")
+
     # Cost model integrity and consistency with the generated browser script.
     try:
         model = json.loads((ROOT / "cost-model.json").read_text(encoding="utf-8"))
@@ -223,7 +235,7 @@ def main() -> int:
         return 1
 
     print("PASS — static site validation")
-    print(f"pages: {len(REQUIRED_PAGES)} | source records: {len(source_records)} | citation links: {annotations}")
+    print(f"pages: {len(REQUIRED_PAGES)} | archive: 1 | source records: {len(source_records)} | citation links: {annotations}")
     print(f"scenarios: {len(model['scenarios'])} | receipts in model: {len(model['receipts'])}")
     return 0
 

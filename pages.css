@@ -3785,3 +3785,12 @@
     aspect-ratio: 1100 / 920;
   }
 }
+/* Archive link inside the dark corrections log */
+.correction-log a {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.correction-log a:hover {
+  color: var(--paper);
+}

@@ -90,7 +90,7 @@
       scope = scenario.short + " · " + unitLabel(calc.unit, value);
       resultRange.textContent = moneyB(low);
       resultDetail.textContent = "in operating costs · about " + moneyB(value * calc.perDayNewB) + " would be new or unbudgeted";
-      caveat = "Point estimate, not a range. The $31M/day figure is a January 2026 snapshot and predates the latest Cuba additions.";
+      caveat = "Point estimate, not a range. The $31M/day figure is a January 2026 snapshot and predates the latest Cuba additions and the Dec. 28 strike.";
     } else if (calc.kind === "linear") {
       var days = calc.control === "months" ? value * calc.daysPerMonth : value;
       low = calc.lowPerDayB * days;

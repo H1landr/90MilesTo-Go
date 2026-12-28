@@ -2,7 +2,7 @@
 window.COST_MODEL = {
   "name": "The 90-Mile Ledger Cost Model",
   "version": "1.0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "currency": "2026 US dollars, rounded, undiscounted",
   "purpose": "A transparent order-of-magnitude scorecard, not a forecast or an official estimate.",
   "warning": "These ranges are planning cells built from public benchmarks. They are not based on a U.S. government cost estimate for a Cuba operation. Change the assumptions and the totals change.",
@@ -127,7 +127,7 @@ window.COST_MODEL = {
         "title": "How long does the pressure last?",
         "perDayTotalB": 0.031,
         "perDayNewB": 0.003,
-        "note": "Linear annualization of the January 2026 snapshot. It does not include the latest additions or a shooting war."
+        "note": "Linear annualization of the January 2026 snapshot. It excludes the latest additions and the costs of the Dec. 28 strike."
       }
     },
     {
@@ -164,7 +164,7 @@ window.COST_MODEL = {
         "lowPerDayB": 0.036226,
         "highPerDayB": 0.05713,
         "fixedHighB": 0.2,
-        "note": "Range grows linearly inside the 7–14 day window. This is a planning cell, not a forecast."
+        "note": "Range grows linearly inside the 7–14 day window. A planning cell built before the Dec. 28 strike — not the actual cost of that operation. This is not a forecast."
       }
     },
     {
@@ -260,5 +260,6 @@ window.COST_MODEL = {
         "note": "One upfront combat cost, then recurring occupation and stabilization. Rebuilding is optional and runs longer than the occupation slider."
       }
     }
-  ]
+  ],
+  "post_strike_note": "No numerical change after the Dec. 28, 2026 U.S. strike on Havana. No official actual cost for that strike was available when this file was updated; the limited-strike range is a pre-strike planning cell, not the actual bill."
 };

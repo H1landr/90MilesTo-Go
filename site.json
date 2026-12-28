@@ -1,46 +1,46 @@
 {
   "name": "The 90-Mile Ledger",
   "short_name": "90-Mile Ledger",
-  "snapshot_human": "Dec. 27, 2026",
-  "snapshot_long": "December 27, 2026",
-  "snapshot_iso": "2026-12-27",
-  "edition": "VOL. 01 / NO. 01",
+  "snapshot_human": "Dec. 28, 2026",
+  "snapshot_long": "December 28, 2026",
+  "snapshot_iso": "2026-12-28",
+  "edition": "VOL. 01 / NO. 02",
   "tagline": "An independent millennial-left briefing on the U.S.–Cuba crisis — and who gets the bill.",
   "pages": {
     "index": {
       "file": "index.html",
-      "title": "The Pressure Is Real. The Decision Isn’t. | The 90-Mile Ledger",
-      "description": "A sourced, plain-language briefing on the U.S.–Cuba crisis: recent news, claims vs. evidence, the military buildup, and a transparent cost scorecard. Snapshot: Dec. 27, 2026.",
+      "title": "The Strike Is Real. The Case Isn’t. | The 90-Mile Ledger",
+      "description": "A sourced briefing on the U.S. strikes on Havana of Dec. 28, 2026: what was hit, what the administration claims, what Havana says, and what Congress was told. Snapshot: Dec. 28, 2026.",
       "source": "page-index.src.html"
     },
     "latest": {
       "file": "latest.html",
-      "title": "The Latest: What Changed, What Didn’t | The 90-Mile Ledger",
-      "description": "A dated timeline of the U.S.–Cuba crisis from the capture of Nicolás Maduro to the December 2026 tanker flights, Guantánamo exercises and diesel seizure.",
+      "title": "The Latest: The Strike on Havana and What Comes Next | The 90-Mile Ledger",
+      "description": "A dated timeline of the U.S.–Cuba crisis through the Dec. 28 strikes on Havana: the buildup, the attack, the claims, the casualty reported by Cuba, and the fight over Congress’s role.",
       "source": "page-latest.src.html"
     },
     "ledger": {
       "file": "ledger.html",
       "title": "The Cost Ledger: What War With Cuba Could Cost | The 90-Mile Ledger",
-      "description": "A transparent financial scorecard for the U.S.–Cuba crisis: what has been spent, what escalation could cost, and what no ledger can count.",
+      "description": "A transparent financial scorecard for the U.S.–Cuba crisis after the first strikes: what has been spent, what escalation could cost, and what no ledger can count.",
       "source": "page-ledger.src.html"
     },
     "evidence": {
       "file": "evidence.html",
-      "title": "Claims vs. Evidence: Show Us the Case | The 90-Mile Ledger",
-      "description": "What the Trump administration says about Cuba, what the reporting shows, what Congress is asking, and the left case against another war.",
+      "title": "Claims vs. Evidence: After the Strike, Show the Case | The 90-Mile Ledger",
+      "description": "The strike on Havana has happened. We test the administration’s justification, the threat assessment, the war-powers record and what remains unproven.",
       "source": "page-evidence.src.html"
     },
     "buildup": {
       "file": "buildup.html",
-      "title": "The Buildup: Forces, Map and What They Do—and Don’t—Prove | The 90-Mile Ledger",
-      "description": "A source-checked guide to the aircraft, ships and troops around Cuba, with a schematic map and a plain-language explanation of what a buildup can and cannot tell us.",
+      "title": "From Buildup to Strike: Forces, Map and the Evidence Gap | The 90-Mile Ledger",
+      "description": "The aircraft, ships and troops that preceded the Dec. 28 strikes on Havana — what the buildup showed, what it didn’t, and what remains unverified.",
       "source": "page-buildup.src.html"
     },
     "sources": {
       "file": "sources.html",
       "title": "Sources, Methods & Our Lens | The 90-Mile Ledger",
-      "description": "Every source behind The 90-Mile Ledger, the rules behind our labels, the math behind our cost model, and the editorial lens we’re writing from.",
+      "description": "Every source behind The 90-Mile Ledger, the rules behind our labels, the math behind our cost model, and the editorial lens we’re writing from. Updated Dec. 28, 2026.",
       "source": "page-sources.src.html"
     }
   }

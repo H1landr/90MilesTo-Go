@@ -3,19 +3,42 @@
         <div class="page-hero__grid">
           <div>
             <div class="page-hero__meta">
-              <span class="kicker">The Cost Ledger · v1.0</span>
+              <span class="kicker">The Cost Ledger · v1.0 · post-strike</span>
               <span class="status status--reported">2026 dollars</span>
             </div>
             <h1 id="ledger-title">The <span class="red">Cost</span><br>Ledger</h1>
           </div>
           <div class="page-hero__aside">
             <p class="page-hero__dek">
-              What we are already paying. What escalation could cost. What no spreadsheet can hold.
+              The first strike has happened. No official price tag has been published. Here is what we are already paying,
+              what escalation could still cost, and what no spreadsheet can hold.
             </p>
             <p class="page-hero__note">
               <strong>Not a forecast.</strong> A transparent financial scorecard built from public receipts and clearly
-              labeled assumptions. Ranges are rounded and undiscounted. Updated Dec. 27, 2026.
+              labeled assumptions. Ranges are rounded and undiscounted. Model v1.0, numerically unchanged; page updated
+              Dec. 28, 2026.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="actual-cost-title">
+      <div class="container">
+        <div class="now-banner">
+          <div class="now-banner__copy">
+            <span class="kicker kicker--yellow">What changed for this ledger</span>
+            <h2 id="actual-cost-title">The strike is real. The invoice isn’t public.</h2>
+            <p>
+              U.S. jets struck a Havana naval shipyard early on Dec. 28. No official cost figure for the operation has been
+              published in the reporting we have read. The model below was built before the strike; its numbers are
+              planning ranges, not an accounting of what Monday has already cost.<a class="cite" href="sources.html#s38" aria-label="Source 38">38</a>
+            </p>
+          </div>
+          <div class="now-banner__stamp" aria-label="Status: actual cost unknown">
+            <span>Status</span>
+            <strong>Cost<br>unknown</strong>
+            <small>as of Dec. 28</small>
           </div>
         </div>
       </div>
@@ -29,11 +52,11 @@
         <div class="section-head">
           <div class="section-head__main">
             <span class="kicker">The Receipts</span>
-            <h2 id="receipts-title">Start with what’s already moving.</h2>
+            <h2 id="receipts-title">Start with the receipts. The new bill hasn’t arrived.</h2>
           </div>
           <p class="section-head__note">
-            There is no official, comprehensive Cuba war tab. These three numbers are the best public anchors — and they
-            do not measure the same thing.
+            There is no official, comprehensive Cuba war tab — and no published cost for Monday’s strike. These three
+            numbers are the best public anchors, and they do not measure the same thing.
           </p>
         </div>
 
@@ -151,15 +174,16 @@
             <h3>Limited strike.</h3>
             <p class="scenario-card__horizon">7–14 days · no ground troops</p>
             <div class="scenario-card__price">$0.3B–$1.0B</div>
-            <p class="scenario-card__subline">A “warning shot,” not a war-winning campaign</p>
+            <p class="scenario-card__subline">Planning range, not the actual bill for Dec. 28</p>
             <p>
               A short operation against a restricted target list. Munitions and flying hours dominate the bill. The
-              wider and longer the target list, the closer the cost gets to $1 billion.
+              U.S. struck Havana on Dec. 28, but no official cost has been released. This range models a 7–14-day
+              campaign — not the size of that one strike.
             </p>
             <ul class="scenario-card__list">
               <li><strong>Assumes:</strong> 3–15 targets a day for 7–14 days; 1.3 weapons per target; half long-range missiles at $2.6M each and half cheap precision bombs; existing posture’s $31M/day; up to $200M for losses and damage.</li>
               <li><strong>Leaves out:</strong> ground troops, occupation, reconstruction, retaliation and later veterans’ care.</li>
-              <li><strong>Confidence D:</strong> illustrative. No public Cuba strike estimate exists to check it against.</li>
+              <li><strong>Confidence D:</strong> illustrative. A real strike does not validate this range: its scope and cost are still unknown.</li>
             </ul>
             <div class="scenario-card__footer">
               <a class="read-more" href="sources.html#cost-method">See the math</a>
@@ -263,7 +287,7 @@
                 <input type="range" id="bill-range" min="30" max="730" step="1" value="365" aria-describedby="range-note">
                 <output class="calc__value" id="range-value" for="bill-range">365 days</output>
               </div>
-              <p class="calc__note" id="range-note">Linear annualization of the January 2026 snapshot. It does not include the latest additions or a shooting war.</p>
+              <p class="calc__note" id="range-note">Linear annualization of the January 2026 snapshot. It excludes the latest additions and the costs of the Dec. 28 strike.</p>
               <label class="calc__check" id="rebuild-wrap" hidden>
                 <input type="checkbox" id="include-rebuild">
                 <span>Include postwar rebuilding <strong>+$275B–$375B</strong> <small>over 10–15 years</small></span>
@@ -287,7 +311,9 @@
 
         <p class="calc__fineprint">
           <strong>What this is:</strong> a transparent editorial model, v1.0, in 2026 dollars, rounded and undiscounted.
-          <strong>What it isn’t:</strong> a government estimate, a probability, or a prediction. The assumptions are spelled
+          Its numbers were last revised Dec. 27; it has not been recalculated after the strike.
+          <strong>What it isn’t:</strong> a government estimate, a probability, a prediction, or the actual cost of
+          Monday’s attack. The assumptions are spelled
           out below and in the <a href="sources.html#cost-method">methodology</a>. Download the <a href="cost-model.json">model as JSON</a>.
         </p>
       </div>
@@ -314,9 +340,10 @@
             <span class="unpriced-item__no">A</span>
             <h3>Lives and bodies.</h3>
             <p>
-              U.S. service members, Cuban civilians, the wounded, the traumatized and the displaced. Before any invasion,
-              the UN already reports severe shortages of medicine, food and water in Cuba. War would pile death and
-              displacement on top of a humanitarian crisis.<a class="cite" href="sources.html#s12" aria-label="Source 12">12</a>
+              U.S. service members, Cuban civilians, the wounded, the traumatized and the displaced. Before Monday’s
+              strike, the UN already reported severe shortages of medicine, food and water in Cuba. Havana says one
+              person was injured in the strike; the true toll is not independently known. War would pile more death and
+              displacement on top of a humanitarian crisis.<a class="cite" href="sources.html#s12" aria-label="Source 12">12</a><a class="cite" href="sources.html#s39" aria-label="Source 39">39</a>
             </p>
           </article>
           <article class="unpriced-item">
@@ -380,7 +407,9 @@
             <h2 id="method-title">Show the math. Then show the limits.</h2>
             <p>
               We did not find a published, Cuba-specific U.S. government cost estimate. We would not trust one that
-              appeared without a method. So we built a transparent model from public benchmarks: CSIS’s Iran-war cost
+              appeared without a method. No official cost figure for Monday’s strike has been published either; this model
+              was built before the strike and has not been recalibrated to it.<a class="cite" href="sources.html#s38" aria-label="Source 38">38</a>
+              We built a transparent model from public benchmarks: CSIS’s Iran-war cost
               analysis, CSIS’s Caribbean posture estimate, Congressional Research Service and CBO planning figures
               from 2003, and Cuba-specific reconstruction estimates from the Atlantic Council and Cuba Study Group.<span class="cites"><a class="cite" href="sources.html#s17" aria-label="Source 17">17</a><a class="cite" href="sources.html#s18" aria-label="Source 18">18</a><a class="cite" href="sources.html#s19" aria-label="Source 19">19</a><a class="cite" href="sources.html#s20" aria-label="Source 20">20</a><a class="cite" href="sources.html#s25" aria-label="Source 25">25</a><a class="cite" href="sources.html#s9" aria-label="Source 9">9</a></span>
             </p>
