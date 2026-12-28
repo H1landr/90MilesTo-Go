@@ -147,6 +147,8 @@ def main() -> int:
             src = img.get("src", "")
             if src and not src.startswith("data:image/") and not (ROOT / unquote(urlsplit(src).path)).is_file():
                 problems.append(f"{name}: missing image {src}")
+            if src and not src.startswith("data:image/"):
+                problems.append(f"{name}: image source is not embedded as a data URI: {src}")
         for src in page.scripts + page.styles:
             if not (ROOT / unquote(urlsplit(src).path)).is_file():
                 problems.append(f"{name}: missing script/style {src}")

@@ -6,10 +6,49 @@ Usage (from the project root):
 """
 from __future__ import annotations
 
+import base64
 import json
+import mimetypes
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+IMG_SRC_RE = re.compile(r'(<img\b[^>]*?\bsrc=)"([^"]+)"', re.IGNORECASE | re.DOTALL)
+
+
+def embed_local_images(html: str) -> tuple[str, int]:
+    """Inline local <img> sources as data URIs so pictures never depend on relative paths.
+
+    Sources keep readable references such as src="havana.webp". The built HTML gets
+    data:image/...;base64,... so a page still shows its pictures when opened or shared
+    without its neighbouring asset files. Remote and already-inline sources are left alone.
+    """
+    count = 0
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal count
+        src = match.group(2).strip()
+        if src.startswith(("data:", "http://", "https://", "//")):
+            return match.group(0)
+        path = ROOT / src
+        if not path.is_file():
+            raise FileNotFoundError(f"image source not found: {src}")
+        mime = {
+            ".webp": "image/webp",
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".gif": "image/gif",
+        }.get(path.suffix.lower()) or mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        if not mime.startswith("image/"):
+            raise ValueError(f"not an image: {src}")
+        encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+        count += 1
+        return f'{match.group(1)}"data:{mime};base64,{encoded}"'
+
+    return IMG_SRC_RE.sub(replace, html), count
+
 
 NAV = [
     ("index.html", "Front Page", "index", ""),
@@ -61,6 +100,7 @@ def build() -> None:
             print(f"skip (not yet written): {fragment.name}")
             continue
         content = read_text(fragment).strip("\n")
+        content, embedded = embed_local_images(content)
         scripts = ""
         if key == "ledger":
             scripts = '  <script src="cost-model.js" defer></script>\n  <script src="ledger.js" defer></script>\n'
@@ -84,7 +124,7 @@ def build() -> None:
         page = page.replace("{{content}}", content)
         out = ROOT / meta["file"]
         out.write_text(page, encoding="utf-8", newline="\n")
-        print(f"built {out.name} ({len(page):,} chars)")
+        print(f"built {out.name} ({len(page):,} chars; {embedded} image(s) embedded)")
 
 
 if __name__ == "__main__":

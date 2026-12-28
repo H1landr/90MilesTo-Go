@@ -197,7 +197,7 @@ python validate_site.py   # links, fragments, unique IDs, ARIA refs, alt text, c
 python serve_site.py      # optional local preview at 127.0.0.1:8000
 ```
 
-`build_site.py` replaces these tokens in `_layout.html`: `{{title}}`, `{{description}}`, `{{page}}`, `{{nav}}`, `{{content}}`, `{{scripts}}`, `{{edition}}`, `{{snapshot_human}}`, `{{snapshot_long}}`, `{{tagline}}`. Content is inserted last, so literal braces in copy do not interfere.
+`build_site.py` replaces these tokens in `_layout.html`: `{{title}}`, `{{description}}`, `{{page}}`, `{{nav}}`, `{{content}}`, `{{scripts}}`, `{{edition}}`, `{{snapshot_human}}`, `{{snapshot_long}}`, `{{tagline}}`. Content is inserted last, so literal braces in copy do not interfere. The build also calls `embed_local_images()`, which replaces local `<img src="…">` paths with base64 data URIs in the generated HTML; this is why the source fragments can stay small while the built pages show pictures without their image files.
 
 `generate_map.py` needs the Natural Earth 50m GeoJSON in the system temp folder (`ne_50m_admin_0_countries.geojson`); it generates `cuba-pressure-map.svg`. The current buildup page references the 2× PNG raster directly (`cuba-pressure-map.png`), so after changing the map re-render that PNG. The archived first-edition front page retains its embedded data URIs. You do not need to rerun the map for ordinary updates.
 
@@ -208,7 +208,7 @@ python serve_site.py      # optional local preview at 127.0.0.1:8000
 - New preview screenshots at 1440×1000 and 390×844: `preview-desktop.png`, `preview-mobile.png` (first edition: `preview-dec27-desktop.png`, `preview-dec27-mobile.png`).
 - axe-core 4.10.3, WCAG 2.0/2.1/2.2 A+AA tags: **0 violations** on all six current pages plus the archive at 1440 px and 390 px (automated scan, not a guarantee; incomplete checks were not manually audited).
 - Interactive ledger re-tested: all four tabs, keyboard arrow navigation, slider and rebuilding checkbox. Defaults: pressure 365 days = $11.3B; limited 10 days = $0.4B–$0.8B; air war 1 month = $3.0B–$14B; invasion year one + rebuilding = $300B–$525B. Post-strike notes and caveats appear on interaction.
-- New landing-page and Buildup images reference local `.webp`/`.png` assets directly. The archived first-edition front page retains its embedded images.
+- Every `<img>` on the current pages is embedded as a base64 data URI in the built HTML. Source fragments keep readable local paths; `build_site.py` inlines them. Verified on standalone copies of `index.html` and `buildup.html` with no neighbouring image files. The archived first-edition front page retains its embedded images.
 - All photos on the current pages are labeled file photos and credited. Fonts are self-hosted; no runtime third-party requests.
 
 ---
@@ -216,11 +216,11 @@ python serve_site.py      # optional local preview at 127.0.0.1:8000
 ## Credits and reuse
 
 - **Typography:** Anton, Barlow Condensed, Newsreader and IBM Plex Mono are self-hosted WOFF2 files under the SIL Open Font License 1.1.
-- **Havana photograph:** RenaatPeeters, “DJI 0197 crp wiki,” CC BY-SA 4.0, Wikimedia Commons. Resized/compressed; page CSS crops/filters it. Attribution is printed on the photo and at `sources.html#images`. The current landing page references `havana.webp` directly; the archived Dec. 27 front page still contains its own embedded JPEG copy. `havana.webp` remains the master image.
-- **KC-46A/E-7A photograph:** Richard Gonzales, U.S. Air Force, public domain, via Wikimedia Commons. 2025 file photo. The current landing-page inset references `tanker-960.webp` directly; the archived Dec. 27 front page still contains its own embedded copy. `tanker-960.webp` remains the master image.
+- **Havana photograph:** RenaatPeeters, “DJI 0197 crp wiki,” CC BY-SA 4.0, Wikimedia Commons. Resized/compressed; page CSS crops/filters it. Attribution is printed on the photo and at `sources.html#images`. The current landing page keeps `havana.webp` as its source and the build embeds it as a base64 WebP data URI; the archived Dec. 27 front page still contains its own embedded JPEG copy.
+- **KC-46A/E-7A photograph:** Richard Gonzales, U.S. Air Force, public domain, via Wikimedia Commons. 2025 file photo. The current landing-page inset uses `tanker-960.webp` as its source and the build embeds it as a base64 WebP data URI; the archived Dec. 27 front page still contains its own embedded copy.
 - **USNS Hershel “Woody” Williams photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2019 file photo.
 - **Guantánamo photograph:** Bill Mesta, U.S. Navy, public domain, via Wikimedia Commons. 2010 file photo.
-- **Buildup page copies:** the current buildup page references `tanker-960.webp`, `ship.webp`, `guantanamo-960.webp` and the 2× `cuba-pressure-map.png` directly. The archived first-edition landing page retains its embedded images. The SVG, PNG and original WebP masters remain in the folder for reuse.
+- **Buildup page copies:** the current buildup page uses `tanker-960.webp`, `ship.webp`, `guantanamo-960.webp` and the 2× `cuba-pressure-map.png` as sources; the build embeds them as base64 data URIs in `buildup.html`. The archived first-edition landing page retains its embedded images. The SVG, PNG and original WebP masters remain in the folder for reuse.
 - **Map:** original schematic generated from Natural Earth 1:50m country boundaries (public domain). Not to scale, not for navigation.
 - **Editorial content:** © 2026 The 90-Mile Ledger. It is an independent editorial project, not affiliated with any government, party, campaign or news organization.
 
